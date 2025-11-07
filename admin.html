@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <style>
+        body { font-family: sans-serif; max-width: 1000px; margin: auto; padding: 20px; }
+        .order {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .order-header h3 { margin-top: 0; }
+        .order-items {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+        .order-items li {
+            margin-bottom: 5px;
+        }
+        .order-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .complete-btn, .clear-all-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .clear-all-btn {
+            background-color: #dc3545;
+        }
+        .completed {
+            background-color: #e9f5e9;
+            border-color: #d4edda;
+            opacity: 0.7;
+        }
+        .completed .complete-btn {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Admin Panel</h1>
+
+    <div id="admin-orders">
+        <!-- Orders will be rendered here -->
+    </div>
+
+    <hr>
+    
+    <button id="clear-all-btn" class="clear-all-btn">Clear All Completed Orders</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const adminOrders = document.getElementById('admin-orders');
+            const clearAllBtn = document.getElementById('clear-all-btn');
+
+            function renderOrders() {
+                const orders = JSON.parse(localStorage.getItem('orders')) || [];
+                adminOrders.innerHTML = '';
+                if (orders.length === 0) {
+                    adminOrders.innerHTML = '<p>No new orders.</p>';
+                } else {
+                    orders.forEach((order) => {
+                        const orderDiv = document.createElement('div');
+                        orderDiv.className = order ${order.status === 'Completed' ? 'completed' : ''};
+                        orderDiv.innerHTML = `
+                            <div class="order-header">
+                                <h3>Order #${order.id}</h3>
+                                <span>Status: <b>${order.status}</b></span>
+                            </div>
+                            <p><strong>Customer:</strong> ${order.customerName} (${order.customerEmail})</p>
+                            <p><strong>Order Type:</strong> ${order.orderType}</p>
+                            ${order.tableNumber ? <p><strong>Table Number:</strong> ${order.tableNumber}</p> : ''}
+                            <ul class="order-items">
+                                ${order.items.map(item => <li>${item.quantity} x ${item.name} - $${(item.price * item.quantity).toFixed(2)}</li>).join('')}
+                            </ul>
+                            <p><strong>Total:</strong> $${order.total.toFixed(2)}</p>
+                            <p><small>Placed on: ${order.timestamp}</small></p>
+                            <div class="order-footer">
+                                <button class="complete-btn" data-id="${order.id}">Mark as Complete</button>
+                            </div>
+                        `;
+                        adminOrders.appendChild(orderDiv);
+                    });
+                }
+            }
+
+            adminOrders.addEventListener('click', (event) => {
+                if (event.target.classList.contains('complete-btn')) {
+                    const orderId = parseInt(event.target.getAttribute('data-id'), 10);
+                    const orders = JSON.parse(localStorage.getItem('orders')) || [];
+                    const orderIndex = orders.findIndex(order => order.id === orderId);
+
+                    if (orderIndex !== -1) {
+                        orders[orderIndex].status = 'Completed';
+                        localStorage.setItem('orders', JSON.stringify(orders));
+                        renderOrders();
+                    }
+                }
+            });
+
+            clearAllBtn.addEventListener('click', () => {
+                const orders = JSON.parse(localStorage.getItem('orders')) || [];
+                const uncompletedOrders = orders.filter(order => order.status !== 'Completed');
+                localStorage.setItem('orders', JSON.stringify(uncompletedOrders));
+                renderOrders();
+            });
+
+            renderOrders();
+        });
+    </script>
+
+</body>
+</html

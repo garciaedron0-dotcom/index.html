@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Ordering System</title>
+    <style>
+        body { font-family: sans-serif; max-width: 1200px; margin: auto; padding: 20px; }
+        .menu-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .menu-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        .product { 
+            border: 1px solid #ccc; 
+            padding: 15px; 
+            margin-bottom: 20px; 
+            border-radius: 8px; 
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+        }
+        .product img {
+            width: 100px; 
+            height: 100px; 
+            object-fit: cover; 
+            border-radius: 4px;
+        }
+        .product-details {
+            flex-grow: 1; 
+        }
+        .product h3 { margin-top: 0; }
+        .add-to-cart { 
+            background-color: #4CAF50; 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            text-align: center; 
+            text-decoration: none; 
+            display: inline-block; 
+            font-size: 16px; 
+            margin: 4px 2px; 
+            cursor: pointer; 
+            border-radius: 4px; 
+        }
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        .quantity-btn {
+            background-color: #f1f1f1;
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+        }
+        .remove-btn {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Our Menu</h1>
+
+    <div class="menu-container">
+        
+        <div class="menu-section">
+            <h2>Drinks (3 Items)</h2>
+            
+            <div class="product" data-name="Matcha" data-price="80.00">
+                <img src="matcha.jpg?text=matc" alt="matcha">
+                <div class="product-details">
+                    <h3>Matcha</h3>
+                    <p>Classic drinks.</p>
+                    <p>Price: ₱80.00</p>
+                    <div class="quantity-control">
+                        <button class="quantity-btn minus">-</button>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product" data-name="Creamy matcha" data-price="80.00">
+                <img src="creamy.jpg?text=creamy matcha" alt="creamy Image">
+                <div class="product-details">
+                    <h3>creamy matcha</h3>
+                    <p>Classic drinks.</p>
+                    <p>Price: ₱80.00</p>
+                    <div class="quantity-control">
+                        <button class="quantity-btn minus">-</button>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product" data-name="Spanish latte" data-price="80.00 ">
+                <img src="Spanish.jpg?text=Spanish latte" alt="Spanish latte">
+                <div class="product-details">
+                    <h3>Spanish latte </h3>
+                    <p>A classic drinks.</p>
+                    <p>Price: ₱80.00 </p>
+                    <div class="quantity-control">
+                        <button class="quantity-btn minus">-</button>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            </div>
+
+        <div class="menu-section">
+            <h2>Desserts (3 Items)</h2>
+            
+            <div class="product" data-name="Cheesecake" data-price="60.50">
+                <img src="cheese.jpg?text=Cheesecake" alt="Cheesecake Image">
+                <div class="product-details">
+                    <h3>Cheesecake</h3>
+                    <p>Rich and creamy cheesecake.</p>
+                    <p>Price: ₱60.50</p>
+                    <div class="quantity-control">
+                        <button class="quantity-btn minus">-</button>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product" data-name="Chocolate Cake" data-price="70.00">
+                <img src="chukulit.jpg?text=Chocolate+Cake" alt="Chocolate Cake Image">
+                <div class="product-details">
+                    <h3>Chocolate Cake</h3>
+                    <p>Decadent chocolate cake.</p>
+                    <p>Price: ₱70.00</p>
+                    <div class="quantity-control">
+                        <button class="quantity-btn minus">-</button>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product" data-name="Brownie" data-price="45.50">
+                <img src="brownie.jpg?text=Brownie" alt="Brownie Image">
+                <div class="product-details">
+                    <h3>Brownie</h3>
+                    <p>Fudgy chocolate brownie.</p>
+                    <p>Price: ₱45.50</p>
+                    <div class="quantity-control">
+                        <button class="quantity-btn minus">-</button>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            </div>
+    </div>
+
+    <hr>
+
+    <h2>Your Cart</h2>
+    <ul id="cart-list">
+        <li>Your cart is empty.</li>
+    </ul>
+
+    <h3>Total: $<span id="cart-total">0.00</span></h3>
+
+    <a href="checkout.html">
+        <button class="add-to-cart">Proceed to Checkout</button>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const quantityControls = document.querySelectorAll('.quantity-control');
+            const cartList = document.getElementById('cart-list');
+            const cartTotalElement = document.getElementById('cart-total');
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            function renderCart() {
+                cartList.innerHTML = '';
+                let total = 0;
+                if (cart.length === 0) {
+                    cartList.innerHTML = '<li>Your cart is empty.</li>';
+                } else {
+                    cart.forEach((item, index) => {
+                        const li = document.createElement('li');
+                        li.className = 'cart-item';
+                        li.innerHTML = `
+                            <span>${item.quantity} x ${item.name} - $${(item.price * item.quantity).toFixed(2)}</span>
+                            <button class="remove-btn" data-index="${index}">Remove</button>
+                        `;
+                        cartList.appendChild(li);
+                        total += parseFloat(item.price) * item.quantity;
+                    });
+                }
+                cartTotalElement.textContent = total.toFixed(2);
+                localStorage.setItem('cart', JSON.stringify(cart));
+            }
+
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const productDiv = event.target.closest('.product');
+                    const productName = productDiv.getAttribute('data-name');
+                    const productPrice = parseFloat(productDiv.getAttribute('data-price'));
+                    const quantityInput = productDiv.querySelector('.quantity-input');
+                    const quantity = parseInt(quantityInput.value, 10);
+
+                    const existingItem = cart.find(item => item.name === productName);
+                    if (existingItem) {
+                        existingItem.quantity += quantity;
+                    } else {
+                        cart.push({ name: productName, price: productPrice, quantity: quantity });
+                    }
+                    renderCart();
+                });
+            });
+
+            quantityControls.forEach(control => {
+                const minusBtn = control.querySelector('.minus');
+                const plusBtn = control.querySelector('.plus');
+                const quantityInput = control.querySelector('.quantity-input');
+
+                minusBtn.addEventListener('click', () => {
+                    let value = parseInt(quantityInput.value, 10);
+                    if (value > 1) {
+                        quantityInput.value = value - 1;
+                    }
+                });
+
+                plusBtn.addEventListener('click', () => {
+                    let value = parseInt(quantityInput.value, 10);
+                    quantityInput.value = value + 1;
+                });
+            });
+
+            cartList.addEventListener('click', (event) => {
+                if (event.target.classList.contains('remove-btn')) {
+                    const index = parseInt(event.target.getAttribute('data-index'), 10);
+                    cart.splice(index, 1);
+                    renderCart();
+                }
+            });
+
+            renderCart();
+        });
+    </script>
+</body>
+</html>

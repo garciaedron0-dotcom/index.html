@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration and Login</title>
+    <style>
+        /* Base styles from your original code, adapted for a form */
+        body { 
+            font-family: sans-serif; 
+            max-width: 600px; /* Smaller max width for a form */
+            margin: 50px auto; 
+            padding: 20px; 
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-section {
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .form-section h2 {
+            margin-top: 0;
+            color: #4CAF50;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            width: 95%; /* Adjust width for padding */
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        /* Reusing and adapting the 'add-to-cart' style for the submit button */
+        .submit-btn { 
+            background-color: #4CAF50; 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            text-align: center; 
+            text-decoration: none; 
+            display: inline-block; 
+            font-size: 16px; 
+            margin-top: 10px;
+            cursor: pointer; 
+            border-radius: 4px; 
+            width: 100%; 
+            box-sizing: border-box; /* Include padding/border in the element's total width/height */
+        }
+        
+        /* Style for the link to switch forms */
+        .switch-form {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .switch-form a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome</h1>
+
+    <div class="form-container">
+        
+        <div id="login-form" class="form-section">
+            <h2>User Login</h2>
+           <form id="login-form" action="inner.html" method="post">
+            <form onsubmit="return handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">Email/Username </label>
+                    <input type="text" id="login-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password </label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+                <p class="switch-form">Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+          </form>
+          
+            </form>
+        </div>
+
+        <div id="register-form" class="form-section" style="display: none;">
+            <h2>New User Registration</h2>
+            <form>
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Confirm Password</label>
+                    <input type="password" id="register-confirm-password" name="confirm-password" required>
+                </div>
+                <button type="submit" class="submit-btn">Register</button>
+                <p class="switch-form">Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        // Static credentials for demonstration
+        const CORRECT_USERNAME = '12345';
+        const CORRECT_PASSWORD = '12345';
+
+        function handleLogin(event) {
+            // Prevent the form from submitting normally and refreshing the page
+            event.preventDefault(); 
+
+            // Get the values from the input fields
+            const username = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            // Check if the credentials match the static values
+            if (username === CORRECT_USERNAME && password === CORRECT_PASSWORD) {
+                alert('Login successful! Welcome.');
+                
+                // You can redirect the user to a new page after successful login
+                // window.location.href = 'dashboard.html'; 
+                
+                // For this example, we'll just clear the form
+                document.getElementById('login-email').value = '';
+                document.getElementById('login-password').value = '';
+
+            } else {
+                alert('Login failed. Please check your username and password.');
+            }
+
+            // Always return false to stop the form's default submission process
+            return false;
+        }
+
+        function showRegister() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+        }
+
+        function showLogin() {
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('register-form').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

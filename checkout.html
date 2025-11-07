@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px; }
+        form { display: grid; gap: 15px; }
+        input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+            box-sizing: border-box; 
+        }
+        .checkout-button { 
+            background-color: #007BFF; 
+            color: white; 
+            border: none; 
+            padding: 15px 20px; 
+            text-align: center; 
+            text-decoration: none; 
+            display: block; 
+            font-size: 18px; 
+            cursor: pointer; 
+            border-radius: 4px; 
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Checkout</h1>
+
+    <div id="order-summary">
+        <h2>Order Summary</h2>
+        <ul id="checkout-cart-list">
+            <!-- Cart items will be displayed here by JavaScript -->
+        </ul>
+        <h3>Total: $<span id="checkout-total">0.00</span></h3>
+    </div>
+
+    <hr>
+
+    <form id="checkout-form">
+        <h2>Order Type</h2>
+        <select id="order-type" name="order-type" required>
+            <option value="">-- Please select an option --</option>
+            <option value="dine-in">Dine In</option>
+            <option value="pickup">Pick Up</option>
+        </select>
+
+        <div id="contact-info">
+            <h2>Contact Information</h2>
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div id="dine-in-details" style="display: none;">
+            <h2>Dine In Details</h2>
+            <label for="table-number">Table Number:</label>
+            <input type="number" id="table-number" name="table-number">
+        </div>
+
+        <hr>
+
+        <h2>Payment Information (Gcash)</h2>
+        <label for="gcash-number">Gcash Number:</label>
+        <input type="tel" id="gcash-number" name="gcash-number" placeholder="e.g., 0917-123-4567" pattern="[0-9]{11}" required>
+        <small>Please enter your 11-digit Gcash number.</small>
+
+        <label for="ref-number">Reference Number (Optional):</label>
+        <input type="text" id="ref-number" name="ref-number" placeholder="Enter reference number after payment">
+        <small>You can add the reference number after completing the Gcash transfer.</small>
+
+        <button type="submit" class="checkout-button">Place Order</button>
+    </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkoutCartList = document.getElementById('checkout-cart-list');
+            const checkoutTotalElement = document.getElementById('checkout-total');
+            const checkoutForm = document.getElementById('checkout-form');
+            const orderTypeSelect = document.getElementById('order-type');
+            const dineInDetailsDiv = document.getElementById('dine-in-details');
+            const tableNumberInput = document.getElementById('table-number');
+
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let total = 0;
+
+            function renderCheckoutSummary() {
+                checkoutCartList.innerHTML = '';
+                total = 0;
+                if (cart.length === 0) {
+                    checkoutCartList.innerHTML = '<li>Your cart is empty. Please return to the <a href="index.html">store</a>.</li>';
+                } else {
+                    cart.forEach(item => {
+                        const li = document.createElement('li');
+                        li.textContent = ${item.quantity} x ${item.name} - $${(item.price * item.quantity).toFixed(2)};
+                        checkoutCartList.appendChild(li);
+                        total += parseFloat(item.price) * item.quantity;
+                    });
+                }
+                checkoutTotalElement.textContent = total.toFixed(2);
+            }
+
+            orderTypeSelect.addEventListener('change', () => {
+                if (orderTypeSelect.value === 'dine-in') {
+                    dineInDetailsDiv.style.display = 'block';
+                    tableNumberInput.required = true;
+                } else {
+                    dineInDetailsDiv.style.display = 'none';
+                    tableNumberInput.required = false;
+                }
+            });
+
+            checkoutForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const formData = new FormData(checkoutForm);
+                const orderDetails = Object.fromEntries(formData.entries());
+                const orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+                const newOrder = {
+                    id: Date.now(), // Simple unique ID
+                    customerName: orderDetails['name'],
+                    customerEmail: orderDetails['email'],
+                    orderType: orderDetails['order-type'],
+                    items: cart,
+                    total: total,
+                    status: 'Pending',
+                    timestamp: new Date().toLocaleString()
+                };
+
+                // Add table number if it's a dine-in order
+                if (orderDetails['order-type'] === 'dine-in') {
+                    newOrder.tableNumber = orderDetails['table-number'];
+                }
+
+                orders.push(newOrder);
+                localStorage.setItem('orders', JSON.stringify(orders));
+
+                alert('Order placed successfully! Thank you for your purchase.');
+                
+                localStorage.removeItem('cart');
+                window.location.href = 'index.html';
+            });
+
+            renderCheckoutSummary();
+        });
+    </script>
+</body>
+</html>
